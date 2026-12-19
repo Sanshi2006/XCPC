@@ -21,7 +21,7 @@ std::vector<int> manacher(std::string &s){
 }
 
 /*
-end = end' / 2
-start = (c + maxr + 1) / 2 - maxr = (c - maxr + 1) / 2
-ans = s.substr((c - maxr + 1) / 2, maxr - 1);
+inx = (inx' - 1) / 2
+start = (inx' - r[i] + 1) / 2
+maxr = r[i] - 1
 */

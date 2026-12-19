@@ -19,7 +19,7 @@ struct SparseTable{
         }
     }
 
-    constexpr T query(int l, int r){
+    T query(int l, int r){
         int k = std::__lg(r - l + 1);
         return f(dp[l][k], dp[r - (1 << k) + 1][k]);
     }
