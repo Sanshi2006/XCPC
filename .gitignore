@@ -18,3 +18,7 @@ go_src/
 **/in.txt
 **/out.txt
 **/tmp.txt
+
+# Windows download metadata
+*:Zone.Identifier
+*Zone.Identifier
