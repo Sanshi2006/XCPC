@@ -1,54 +1,58 @@
 #include<bits/stdc++.h>
 
-using namespace std;
-using ll=long long;
-using ull=unsigned long long;
-using pii=pair<int,int>;
-using pll=pair<ll,ll>;
-constexpr ll INF=0x3f3f3f3f3f3f3f3fll;
-constexpr int inf=0x3f3f3f3fll;
+using i64 = long long;
+using u32 = unsigned;
+using u64 = unsigned long long;
+using i128 = __int128;
+using u128 = unsigned __int128;
+using pii = std::pair<int,int>;
+using pll = std::pair<i64,i64>;
+using pli = std::pair<i64,int>;
+using pil = std::pair<int,i64>;
+constexpr i64 INF = 0x3f3f3f3f3f3f3f3fLL;
+constexpr int inf = 0x3f3f3f3f;
 
 void solve(){
     int n;
-    cin>>n;
-    vector<ll>pre(n+1,0);
-    for(int i=1;i<=n;i++){
+    std::cin >> n;
+    std::vector<i64>pre(n);
+    for(int i = 0; i < n; i++){
         int x;
-        cin>>x;
-        pre[i]=pre[i-1]+x;
+        std::cin >> x;
+        pre[i] = (i == 0 ? 0 : pre[i - 1]) + x; 
     }
-    string s; 
-    cin>>s;
-    s=" "+s; 
-    int l=1,r=n;
-    while(l<=n&&s[l]!='L') l++;
-    while(r>0&&s[r]!='R') r--;
-    ll ans=0;
-    while(l<=n&&r>0&&l<=r){
-        ans+=pre[r]-pre[l-1];
-        l++;
-        while(l<=n&&s[l]!='L') l++;
-        r--;
-        while(r>0&&s[r]!='R') r--;
+    std::string s;
+    std::cin >> s;
+    int l = 0, r = s.size() - 1;
+    i64 ans = 0;
+    while(l < r){
+        while(l < r && s[l] != 'L'){
+            l++;
+        }
+        while(l < r && s[r] != 'R'){
+            r--;
+        }
+        if(l <= r && s[l] == 'L' && s[r] == 'R'){
+            ans += pre[r] - (l == 0 ? 0 : pre[l - 1]);
+        }
+        l++, r--;
     }
-    cout<<ans<<"\n";
-}            
+    std::cout << ans << "\n";
+}                
+
+
 int main(){ 
-    ios::sync_with_stdio(false);    
-    cin.tie(nullptr);
+    std::ios::sync_with_stdio(false);    
+    std::cin.tie(nullptr);
 
-#ifdef LOCAL
-    freopen("make.txt","r",stdin);
-    freopen("a.txt","w",stdout);
-#endif
-
-    int t=1;
-    cin>>t;
-    while(t--){
+    int T = 1;
+    std::cin >> T;
+    while(T--){
         solve();
     }
     return 0;
-}
+}   
 /* 
 
 */  
+    

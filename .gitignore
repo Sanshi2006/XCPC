@@ -17,3 +17,4 @@ go_src/
 .vscode/
 **/in.txt
 **/out.txt
+**/tmp.txt

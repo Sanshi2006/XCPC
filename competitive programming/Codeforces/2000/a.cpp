@@ -1,47 +1,50 @@
 #include<bits/stdc++.h>
 
-using namespace std;
-using ll=long long;
-using ull=unsigned long long;
-using pii=pair<int,int>;
-using pll=pair<ll,ll>;
-constexpr ll INF=0x3f3f3f3f3f3f3f3fll;
-constexpr int inf=0x3f3f3f3fll;
+using i64 = long long;
+using u32 = unsigned;
+using u64 = unsigned long long;
+using i128 = __int128;
+using u128 = unsigned __int128;
+using pii = std::pair<int,int>;
+using pll = std::pair<i64,i64>;
+using pli = std::pair<i64,int>;
+using pil = std::pair<int,i64>;
+constexpr i64 INF = 0x3f3f3f3f3f3f3f3fLL;
+constexpr int inf = 0x3f3f3f3f;
 
 void solve(){
-    string s;
-    cin>>s;
-    if(s.size()<=2) cout<<"NO\n";
-    else{
-        if(s[0]!='1'||s[1]!='0') cout<<"NO\n";
-        else{
-            int inx=2;
-            while(inx<s.size()&&s[inx]=='0') inx++;
-            if(inx!=2) cout<<"NO\n";
-            else{
-                int x=stoi(s.substr(2,s.size()-2));
-                if(x<=1) cout<<"NO\n";
-                else cout<<"YES\n";
+    std::string s;
+    std::cin >> s;
+    if(s.size() < 2){
+        std::cout << "NO\n";
+    }else if(s[0] != '1' || s[1] != '0'){
+        std::cout << "NO\n";
+    }else{
+        int sum = 0;
+        for(int i = 2; i < s.size(); i++){
+            if(!sum && s[i] == '0'){
+                std::cout << "NO\n";
+                return;
             }
+            sum = sum * 10 + (s[i] - '0');
         }
+        std::cout << (sum >= 2 ? "YES\n" : "NO\n");
     }
-}            
+}                
+
+
 int main(){ 
-    ios::sync_with_stdio(false);    
-    cin.tie(nullptr);
+    std::ios::sync_with_stdio(false);    
+    std::cin.tie(nullptr);
 
-#ifdef LOCAL
-    freopen("make.txt","r",stdin);
-    freopen("a.txt","w",stdout);
-#endif
-
-    int t=1;
-    cin>>t;
-    while(t--){
+    int T = 1;
+    std::cin >> T;
+    while(T--){
         solve();
     }
     return 0;
-}
+}   
 /* 
 
 */  
+    

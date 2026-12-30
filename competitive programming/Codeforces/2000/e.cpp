@@ -1,73 +1,63 @@
 #include<bits/stdc++.h>
 
-using namespace std;
-using ll=long long;
-using ull=unsigned long long;
-using pii=pair<int,int>;
-using pll=pair<ll,ll>;
-constexpr ll INF=0x3f3f3f3f3f3f3f3fll;
-constexpr int inf=0x3f3f3f3fll;
+using i64 = long long;
+using u32 = unsigned;
+using u64 = unsigned long long;
+using i128 = __int128;
+using u128 = unsigned __int128;
+using pii = std::pair<int,int>;
+using pll = std::pair<i64,i64>;
+using pli = std::pair<i64,int>;
+using pil = std::pair<int,i64>;
+constexpr i64 INF = 0x3f3f3f3f3f3f3f3fLL;
+constexpr int inf = 0x3f3f3f3f;
 
-struct dat{
-    ll cnt;
-    int r,c;
-    bool operator<(const dat&x)const{
-        return cnt<x.cnt;
-    };
-};
 void solve(){
-    int n,m,k;
-    cin>>n>>m>>k;
+    int n, m, k;
+    std::cin >> n >> m >> k;
+    
+    std::vector pre(n + 2, std::vector<i64>(m + 2));
+    for(int i = 1; i + k - 1 <= n; i++){
+        for(int j = 1; j + k - 1 <= m; j++){
+            pre[i][j]++, pre[i + k][j + k]++;
+            pre[i][j + k]--, pre[i + k][j]--;
+        }
+    }
+    std::vector<i64>a;
+    for(int i = 1; i <= n; i++){
+        for(int j = 1; j <= m; j++){
+            pre[i][j] += pre[i - 1][j] + pre[i][j - 1] - pre[i - 1][j - 1];
+            a.push_back(pre[i][j]);
+        }
+    }
+    std::sort(a.begin(), a.end(), std::greater<>());
     int w;
-    cin>>w;
-    vector<int>h(w);
-    for(int i=0;i<w;i++) cin>>h[i];
-    vector g(n+1,vector<ll>(m+1,0));
-    priority_queue<dat>que;
-    for(int i=1;i<=n;i++){
-        for(int j=1;j<=m;j++){
-            int x=max(0,min(i,n-k+1)-max(1,i-k+1)+1);
-            int y=max(0,min(j,m-k+1)-max(1,j-k+1)+1);
-            que.push({1LL*x*y,i,j});
-        }
+    std::cin >> w;
+    std::vector<int>b(w);
+    for(int i = 0; i < w; i++){
+        std::cin >> b[i];
     }
-    sort(h.begin(),h.end(),greater<>());
-    for(int i=0;i<w;i++){
-        int r=que.top().r,c=que.top().c;
-        g[r][c]=h[i];
-        que.pop();
+    std::sort(b.begin(), b.end(), std::greater<>());
+    i64 ans = 0;
+    for(int i = 0; i < w; i++){
+        ans += a[i] * b[i];
     }
-    for(int i=1;i<=n;i++){
-        for(int j=1;j<=m;j++){
-            g[i][j]+=g[i-1][j]+g[i][j-1];
-            g[i][j]-=g[i-1][j-1];
-        }
-    }
-    ll ans=0;
-    for(int i=k;i<=n;i++){
-        for(int j=k;j<=m;j++){
-            ll cur=g[i][j]-g[i-k][j]-g[i][j-k]+g[i-k][j-k];
-            ans+=cur;
-        }
-    }
-    cout<<ans<<"\n";
-}            
+    std::cout << ans << "\n";
+}                
+
+
 int main(){ 
-    ios::sync_with_stdio(false);    
-    cin.tie(nullptr);
+    std::ios::sync_with_stdio(false);    
+    std::cin.tie(nullptr);
 
-#ifdef LOCAL
-    freopen("make.txt","r",stdin);
-    freopen("a.txt","w",stdout);
-#endif
-
-    int t=1;
-    cin>>t;
-    while(t--){
+    int T = 1;
+    std::cin >> T;
+    while(T--){
         solve();
     }
     return 0;
-}
+}   
 /* 
 
 */  
+    

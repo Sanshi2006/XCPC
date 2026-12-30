@@ -1,68 +1,74 @@
 #include<bits/stdc++.h>
 
-using namespace std;
-using ll=long long;
-using ull=unsigned long long;
-using pii=pair<int,int>;
-using pll=pair<ll,ll>;
-constexpr ll INF=0x3f3f3f3f3f3f3f3fll;
-constexpr int inf=0x3f3f3f3fll;
+using i64 = long long;
+using u32 = unsigned;
+using u64 = unsigned long long;
+using i128 = __int128;
+using u128 = unsigned __int128;
+using pii = std::pair<int,int>;
+using pll = std::pair<i64,i64>;
+using pli = std::pair<i64,int>;
+using pil = std::pair<int,i64>;
+constexpr i64 INF = 0x3f3f3f3f3f3f3f3fLL;
+constexpr int inf = 0x3f3f3f3f;
 
 void solve(){
     int n;
-    cin>>n;
-    map<int,vector<int>>mp;
-    int num=0;
-    for(int i=0;i<n;i++){
-        int x;
-        cin>>x;
-        mp[x].push_back(i);
-        if(mp[x].size()==1) num++;
+    std::cin >> n;
+    std::vector<int>a(n);
+    std::map<int, int>f;
+    for(int i = 0; i < n; i++){
+        std::cin >> a[i];
+        f[a[i]]++;
     }
+
     int m;
-    cin>>m;
+    std::cin >> m;
     while(m--){
-        string s;
-        cin>>s;
-        if(s.size()!=n){
-            cout<<"NO\n";
+        std::string s;
+        std::cin >> s;
+        if(s.size() != n){
+            std::cout << "NO\n";
             continue;
         }
-        bool ok=true;
-        for(auto [x,y]:mp){
-            for(int i=1;i<y.size();i++){
-                if(s[y[i]]!=s[y[i-1]]){
-                    ok=false;
-                    goto en;
+        std::vector<std::vector<int>>b(26);
+        for(int i = 0; i < s.size(); i++){
+            b[s[i] - 'a'].push_back(i);
+        }
+        bool ok = true;
+        for(int i = 0; i < 26 && ok; i++){
+            if(b[i].empty()){
+                continue;
+            }
+            int x = b[i].front();
+            if(b[i].size() != f[a[x]]){
+                ok = false;
+                break;
+            }
+            for(int j = 1; j < b[i].size(); j++){
+                if(a[b[i][j]] != a[b[i][j - 1]]){
+                    ok = false;
+                    break;
                 }
             }
         }
-        en:
-        if(!ok) cout<<"NO\n";
-        else{
-            sort(s.begin(),s.end());
-            s.erase(unique(s.begin(),s.end()),s.end());
-            if(s.size()==num) cout<<"YES\n";
-            else cout<<"NO\n";
-        }
+        std::cout << (ok ? "YES\n" : "NO\n");
     }
-}            
+}                
+
+
 int main(){ 
-    ios::sync_with_stdio(false);    
-    cin.tie(nullptr);
+    std::ios::sync_with_stdio(false);    
+    std::cin.tie(nullptr);
 
-#ifdef LOCAL
-    freopen("make.txt","r",stdin);
-    freopen("a.txt","w",stdout);
-#endif
-
-    int t=1;
-    cin>>t;
-    while(t--){
+    int T = 1;
+    std::cin >> T;
+    while(T--){
         solve();
     }
     return 0;
-}
+}   
 /* 
 
 */  
+    

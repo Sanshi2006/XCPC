@@ -1,4 +1,3 @@
-#include <algorithm>
 #include<bits/stdc++.h>
 
 using i64 = long long;
@@ -18,38 +17,98 @@ void solve(){
     std::string s;
     std::cin >> n >> s;
 
-    std::vector<int>ans(n, 1);
+    std::vector<int>ans;
+    ans.push_back(1);
     int x = 3, y = 2;
-    for(int i = 1; i < n; i++){
-        if(s[i - 1] == '0'){
-            if(ans[i - 1] & 1){
-                ans[i] = x;
-                x += 2;
-            }else{
-                ans[i] = y;
-                y += 2;
+    for(int i = 0; i < n - 1; i++){
+        if(s[i] == '0'){
+            if(ans.back() & 1){
+                if(x <= n){
+                    ans.push_back(x);
+                    x += 2;
+                }else{
+                    break;
+                }
+            }else{  
+                if(y <= n){
+                    ans.push_back(y);
+                    y += 2;
+                }else{
+                    break;
+                }
             }
         }else{
-            if(ans[i - 1] & 1){
-                ans[i] = y;
-                y += 2;
+            if(ans.back() & 1){
+                if(y <= n){
+                    ans.push_back(y);
+                    y += 2;
+                }else{
+                    break;
+                }
             }else{
-                ans[i] = x;
-                x += 2;
+                if(x <= n){
+                    ans.push_back(x);
+                    x += 2;
+                }else{
+                    break;
+                }
             }
         }
     }
+    if(ans.size() == n){
+        for(int i = 0; i < n; i++){
+            std::cout << ans[i] << " \n"[i == n - 1];
+        }
+        return;
+    }
 
-    for(int i = 0; i < n; i++){
-        if(ans[i] <= 0 || ans[i] > n){
-            std::cout << "-1\n";
-            return;
+    ans.clear();
+    ans.push_back(2);
+    x = 1, y = 4;
+    for(int i = 0; i < n - 1; i++){
+        if(s[i] == '0'){
+            if(ans.back() & 1){
+                if(x <= n){
+                    ans.push_back(x);
+                    x += 2;
+                }else{
+                    break;
+                }
+            }else{  
+                if(y <= n){
+                    ans.push_back(y);
+                    y += 2;
+                }else{
+                    break;
+                }
+            }
+        }else{
+            if(ans.back() & 1){
+                if(y <= n){
+                    ans.push_back(y);
+                    y += 2;
+                }else{
+                    break;
+                }
+            }else{
+                if(x <= n){
+                    ans.push_back(x);
+                    x += 2;
+                }else{
+                    break;
+                }
+            }
         }
     }
-    for(int i = 0; i < n; i++){
-        std::cout << ans[i] << " \n"[i == n - 1];
+    if(ans.size() == n){
+        for(int i = 0; i < n; i++){
+            std::cout << ans[i] << " \n"[i == n - 1];
+        }
+        return;
     }
-}               
+    std::cout << "-1\n";
+}                
+
 
 int main(){ 
     std::ios::sync_with_stdio(false);    

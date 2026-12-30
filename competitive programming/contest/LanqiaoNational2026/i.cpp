@@ -1,6 +1,4 @@
-#include <algorithm>
 #include<bits/stdc++.h>
-#include <cassert>
 
 using i64 = long long;
 using u32 = unsigned;
@@ -19,57 +17,44 @@ void solve(){
     std::string s;
     std::cin >> n >> s;
 
-    std::string ans = s;
-
-    std::map<std::string, int>mp;
-    std::queue<std::string>que;
-    que.push(s);
-
-    while(!que.empty()){
-        s = que.front();
-        que.pop();
-
-        if(mp[s]){
-            continue;
-        }
-        mp[s] = 1;
-        ans = std::min(ans, s);
-
-        std::map<pii, std::vector<int>>f;
-        for(int i = 0; i < n; i++){
-            std::string t;
-            for(int j = i, cnt = 0; j < n; j++){
-                t += s[j];
-                cnt += (s[j] == '1');
-                f[{j - i + 1, cnt}].push_back(i);
-            }
-        }
-
-        for(auto C : f){
-            int len = C.first.first;
-            int siz = C.second.size();
-
-            for(int i = 0; i < siz; i++){
-                int sx = C.second[i];
-                for(int j = i + 1; j < siz; j++){
-                    int sy = C.second[j];
-                    if(sy <= sx + len - 1){
-                        continue;
-                    }
-                    std::string ss = s;
-                    for(int k = 0; k < len; k++){
-                        std::swap(ss[sx + k], ss[sy + k]);
-                    }
-
-                    if(!mp[ss]){
-                        que.push(ss);
-                    }
-                }
-            }
+    int cnt = 0;
+    i64 sum = 0;
+    for(int i = 0; i < n; i++){
+        if(s[i] == '1'){
+            cnt++;
+            sum += i;
         }
     }
-    std::cout << ans << "\n";
+
+    std::string ans;
+    for(int i = 0; i < n; i++){
+        if(!cnt){
+            ans += '0';
+            continue;
+        }
+
+        bool f = true;
+        if(i + cnt >= n){
+            f = false;
+        }else{
+            i64 x = 1LL * (i + 1 + i + cnt) * cnt / 2;
+            i64 y = 1LL * (n - cnt + n - 1) * cnt / 2;
+            if(!(x <= sum && sum <= y)){
+                f = false;
+            }
+        }
+
+        if(f){
+            ans += '0';
+        }else{
+            ans += '1';
+            cnt--;
+            sum -= i;
+        }
+    }
+    std::cout << ans << '\n';
 }                
+
 
 int main(){ 
     std::ios::sync_with_stdio(false);    
@@ -83,6 +68,6 @@ int main(){
     return 0;
 }   
 /* 
-5 + 0 + 8.5 + 10 + 15 + 15 + 20 + 4 + 8.75 + 16.25
+
 */  
     

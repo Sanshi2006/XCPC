@@ -1,55 +1,77 @@
 #include<bits/stdc++.h>
 
-using namespace std;
-using ll=long long;
-using ull=unsigned long long;
-using pii=pair<int,int>;
-using pll=pair<ll,ll>;
-constexpr ll INF=0x3f3f3f3f3f3f3f3fll;
-constexpr int inf=0x3f3f3f3fll;
+using i64 = long long;
+using u32 = unsigned;
+using u64 = unsigned long long;
+using i128 = __int128;
+using u128 = unsigned __int128;
+using pii = std::pair<int,int>;
+using pll = std::pair<i64,i64>;
+using pli = std::pair<i64,int>;
+using pil = std::pair<int,i64>;
+constexpr i64 INF = 0x3f3f3f3f3f3f3f3fLL;
+constexpr int inf = 0x3f3f3f3f;
 
 void solve(){
-    int n,k;
-    cin>>n>>k;
-    vector<pii>g(n);
-    for(int i=0;i<n;i++) cin>>g[i].first>>g[i].second;
-    vector dp(n+1,vector<int>(k+1,inf));//dp[i][j]:前i-1个矩形获得j分的最小操作数
-    dp[0][0]=0;
-    for(int i=0;i<n;i++){
-        auto [x,y]=g[i];
-        int cur=0;
-        int mx=x+y;
-        for(int j=0;j<=mx;j++){
-            for(int v=0;v+j<=k;v++){
-                dp[i+1][j+v]=min(dp[i+1][j+v],dp[i][v]+cur);
-            }
-            if(x>=y){
-                cur+=y;
-                x--;
+    int n, k;
+    std::cin >> n >> k;
+    std::vector<std::vector<pii>>a(n);
+    for(int i = 0; i < n; i++){
+        int x, y;
+        std::cin >> x >> y;
+        int r = 0, c = 0, sum0 = 0, sum1 = 0;
+        while(r < x && c < y){
+            int nr = y - c;
+            int nc = x - r;
+            if(nr <= nc){
+                sum0 += y - c, sum1++;
+                r++;
             }else{
-                cur+=x;
-                y--;
+                sum0 += x - r, sum1++;
+                c++;
             }
+            if(r == x || c == y){
+                sum1 = x + y;
+            }
+            a[i].push_back({sum0, sum1});
         }
     }
-    cout<<(dp[n][k]==inf?-1:dp[n][k])<<"\n";
-}            
+
+    std::vector<int>dp(k + 1, inf), ndp;
+    dp[0] = 0;
+    for(int i = 0; i < n; i++){
+        ndp = dp;
+
+        for(auto [x, y] : a[i]){
+            for(int v = 1; v <= k; v++){
+                int need = std::max(0, v - y);
+                ndp[v] = std::min(ndp[v], dp[need] + x);
+            }
+        }
+        for(int j = k - 1; j >= 0; j--){
+            ndp[j] = std::min(ndp[j], ndp[j + 1]);
+        }
+        dp = ndp;
+    }
+    if(dp[k] == inf){
+        dp[k] = -1;
+    }
+    std::cout << dp[k] << "\n";
+}                
+
+
 int main(){ 
-    ios::sync_with_stdio(false);    
-    cin.tie(nullptr);
+    std::ios::sync_with_stdio(false);    
+    std::cin.tie(nullptr);
 
-#ifdef LOCAL
-    freopen("make.txt","r",stdin);
-    freopen("a.txt","w",stdout);
-#endif
-
-    int t=1;
-    cin>>t;
-    while(t--){
+    int T = 1;
+    std::cin >> T;
+    while(T--){
         solve();
     }
     return 0;
-}
+}   
 /* 
 
 */  
+    
