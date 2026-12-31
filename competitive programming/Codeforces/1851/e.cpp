@@ -19,78 +19,51 @@ void solve(){
     for(int i = 0; i < n; i++){
         std::cin >> c[i];
     }
-    std::vector<int>p(k);
-    std::vector<int>vis(n);
-    for(int i = 0; i < k; i++){
-        std::cin >> p[i];
-        p[i]--;
-        c[p[i]] = 0;
-        vis[p[i]] = 1;
-    } 
-
-    std::vector<std::vector<int>>adj(n);
+    for(int i = 0; i < k ;i++){
+        int x;
+        std::cin >> x;
+        x--;
+        c[x] = 0;
+    }
+    
     std::vector<int>deg(n);
-    std::vector<i64>ans(n);
+    std::vector<std::vector<int>>adj(n);
     for(int i = 0; i < n; i++){
         int m;
         std::cin >> m;
+        deg[i] = m;
         for(int j = 0; j < m; j++){
-            int u;
-            std::cin >> u;
-            u--;
-            deg[i]++;
-            adj[u].push_back(i);
-        }
-        if(!m){
-            vis[i] = 1;
+            int x;
+            std::cin >> x;
+            x--;
+            adj[x].push_back(i);
         }
     }
+    std::vector<i64>ans(n);
     std::queue<int>que;
     for(int i = 0; i < n; i++){
-        if(vis[i]){
-            ans[i] = c[i];
-            deg[i] = 0;
+        if(c[i] == 0){
             que.push(i);
-        } 
-    }
-
-    while(!que.empty()){
-        int x = que.front();
-        que.pop();
-
-        for(auto e : adj[x]){
-            if(vis[e]){
-                continue;
-            }
-            deg[e]--;
-            ans[e] += std::min(ans[x], 1LL * c[x]);
-            if(deg[e] == 0){
-                que.push(e);
-                vis[e] = 1;
-            }
-        }
-    }
-
-    for(int i = 0; i < n; i++){
-        // std::cout << ans[i] << " \n"[i == n - 1];
-        if(vis[i]){
-            ans[i] = std::min(ans[i], 1LL * c[i]);
-        }else{
+        }else if(deg[i] == 0){
+            que.push(i);
             ans[i] = INF;
         }
     }
-
-    std::vector<i64>b(n, 0);
-    std::vector<int>v(n, 0);
-    for(int i = 0; i < n; i++){
-        for(auto e : adj[i]){
-            b[e] += std::min(ans[i], 1LL * c[i]);
-            v[e]++;
-        }
-    }
-    for(int i = 0; i < n; i++){
-        if(!vis[i] && v[i]){
-            ans[i] = std::min(1LL * c[i], b[i]);
+    std::vector<int>vis(n);
+    while(!que.empty()){
+        int x = que.front();
+        que.pop();
+        vis[x] = 1;
+        ans[x] = std::min(ans[x], 1LL * c[x]);
+        for(auto c : adj[x]){
+            if(vis[c]){
+                continue;
+            }
+            ans[c] += ans[x];
+            deg[c]--;
+            if(deg[c] == 0){
+                que.push(c);
+            }
         }
     }
     for(int i = 0; i < n; i++){
