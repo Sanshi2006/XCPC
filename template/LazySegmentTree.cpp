@@ -1,4 +1,4 @@
-template<class Info,class Tag>
+template<class Info, class Tag>
 struct LazySegmentTree{
     int n;
     std::vector<Info>info;
